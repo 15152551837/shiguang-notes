@@ -308,12 +308,12 @@ function layout({
     : '';
 
   return `<!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f0e6">
+  <meta name="theme-color" content="#08060c">
   <meta name="description" content="${escapeHtml(desc)}">
   <meta name="author" content="${escapeHtml(site.author)}">
   <meta name="keywords" content="${escapeHtml(site.keywords.join(','))}">
@@ -327,9 +327,8 @@ function layout({
   <script>
     (() => {
       try {
-        const saved = localStorage.getItem('shiguang-theme');
-        const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (dark ? 'dark' : 'light');
+        const saved = localStorage.getItem('shiguang-theme-v2');
+        document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
       } catch {}
     })();
   </script>
@@ -337,6 +336,10 @@ function layout({
 </head>
 <body id="top" class="${bodyClass}">
   <a class="skip-link" href="#main">跳到正文</a>
+  <div class="video-bg" aria-hidden="true" style="background-image:url('${root}background/bg-poster.webp')">
+    <video class="video-bg__media" data-bg-video data-src="${root}background/bg-loop.mp4" muted loop playsinline preload="none" poster="${root}background/bg-poster.webp" tabindex="-1"></video>
+    <div class="video-bg__shade"></div>
+  </div>
   ${progress}
   ${renderHeader(root, active)}
   <main id="main">

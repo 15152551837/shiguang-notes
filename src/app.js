@@ -3,15 +3,51 @@
   const root = document.documentElement;
   const themeButton = document.querySelector('[data-theme-toggle]');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const bgVideo = document.querySelector('[data-bg-video]');
+  const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const compactQuery = window.matchMedia ? window.matchMedia('(max-width: 860px)') : null;
+
+  function syncBackgroundVideo(theme) {
+    if (!bgVideo) return;
+    const allowed =
+      theme === 'dark' &&
+      !(motionQuery && motionQuery.matches) &&
+      !(compactQuery && compactQuery.matches) &&
+      !(navigator.connection && navigator.connection.saveData);
+
+    if (!allowed) {
+      bgVideo.pause();
+      return;
+    }
+
+    if (!bgVideo.getAttribute('src') && bgVideo.dataset.src) {
+      bgVideo.addEventListener(
+        'canplay',
+        () => {
+          bgVideo.classList.add('is-ready');
+          const playing = bgVideo.play();
+          if (playing && playing.catch) playing.catch(() => {});
+        },
+        { once: true },
+      );
+      bgVideo.src = bgVideo.dataset.src;
+      bgVideo.load();
+      return;
+    }
+
+    const playing = bgVideo.play();
+    if (playing && playing.catch) playing.catch(() => {});
+  }
 
   function applyTheme(theme) {
     root.dataset.theme = theme;
-    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#151210' : '#f6f0e6');
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#08060c' : '#f6f0e6');
     if (themeButton) {
       const next = theme === 'dark' ? '浅色' : '深色';
       themeButton.setAttribute('aria-label', `切换到${next}模式`);
       themeButton.setAttribute('title', `切换到${next}模式`);
     }
+    syncBackgroundVideo(theme);
   }
 
   if (themeButton) {
@@ -20,11 +56,18 @@
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       applyTheme(next);
       try {
-        localStorage.setItem('shiguang-theme', next);
+        localStorage.setItem('shiguang-theme-v2', next);
       } catch {
         /* private mode or file:// — ignore */
       }
     });
+  }
+
+  if (motionQuery && motionQuery.addEventListener) {
+    motionQuery.addEventListener('change', () => syncBackgroundVideo(root.dataset.theme === 'light' ? 'light' : 'dark'));
+  }
+  if (compactQuery && compactQuery.addEventListener) {
+    compactQuery.addEventListener('change', () => syncBackgroundVideo(root.dataset.theme === 'light' ? 'light' : 'dark'));
   }
 
   // A subtle border under the sticky header once the page has moved.
