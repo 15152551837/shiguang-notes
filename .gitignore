@@ -3,6 +3,7 @@ dist/
 preview/
 .wrangler/
 .logs/
+output/
 .DS_Store
 Thumbs.db
 npm-debug.log*
