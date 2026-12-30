@@ -2,16 +2,16 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>拾光笔记</title>
-    <link>http://localhost:4321/index.html</link>
-    <atom:link href="http://localhost:4321/feed.xml" rel="self" type="application/rss+xml" />
+    <link>https://15152551837.github.io/shiguang-notes/index.html</link>
+    <atom:link href="https://15152551837.github.io/shiguang-notes/feed.xml" rel="self" type="application/rss+xml" />
     <description>Furina 的个人博客，记录学习笔记、技术实践与生活随想。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 30 Dec 2026 06:39:15 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:40:44 GMT</lastBuildDate>
     <generator>拾光笔记 · Node.js</generator>
     <item>
       <title>用 Markdown 写文章，比想象中简单</title>
-      <link>http://localhost:4321/posts/markdown-guide.html</link>
-      <guid isPermaLink="true">http://localhost:4321/posts/markdown-guide.html</guid>
+      <link>https://15152551837.github.io/shiguang-notes/posts/markdown-guide.html</link>
+      <guid isPermaLink="true">https://15152551837.github.io/shiguang-notes/posts/markdown-guide.html</guid>
       <pubDate>Sun, 27 Dec 2026 16:00:00 GMT</pubDate>
       <description>从一个小标题开始，把想法干净地写下来。给以后要写文章的自己，留一份 Markdown 速查。</description>
       <category>技术记录</category>
@@ -19,8 +19,8 @@
     </item>
     <item>
       <title>把知识留下来：我的三步笔记法</title>
-      <link>http://localhost:4321/posts/note-taking-method.html</link>
-      <guid isPermaLink="true">http://localhost:4321/posts/note-taking-method.html</guid>
+      <link>https://15152551837.github.io/shiguang-notes/posts/note-taking-method.html</link>
+      <guid isPermaLink="true">https://15152551837.github.io/shiguang-notes/posts/note-taking-method.html</guid>
       <pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
       <description>笔记不是把书抄一遍，而是把知识改写成自己的语言。分享我最近在用的三步笔记法。</description>
       <category>学习笔记</category>
@@ -28,8 +28,8 @@
     </item>
     <item>
       <title>写给开始：为什么我想拥有一块自己的博客</title>
-      <link>http://localhost:4321/posts/hello-shiguang.html</link>
-      <guid isPermaLink="true">http://localhost:4321/posts/hello-shiguang.html</guid>
+      <link>https://15152551837.github.io/shiguang-notes/posts/hello-shiguang.html</link>
+      <guid isPermaLink="true">https://15152551837.github.io/shiguang-notes/posts/hello-shiguang.html</guid>
       <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
       <description>在热闹的社交媒体之外，留一块安静的地方，把走过的路认真记下来。</description>
       <category>生活随记</category>
