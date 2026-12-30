@@ -3,63 +3,68 @@
   const root = document.documentElement;
   const themeButton = document.querySelector('[data-theme-toggle]');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const bgVideo = document.querySelector('[data-bg-video]');
+  const bgVideos = [...document.querySelectorAll('[data-bg-video]')];
   const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   const compactQuery = window.matchMedia ? window.matchMedia('(max-width: 860px)') : null;
 
   function syncBackgroundVideo(theme) {
-    if (!bgVideo) return;
+    if (!bgVideos.length) return;
     const allowed =
-      theme === 'dark' &&
       !(motionQuery && motionQuery.matches) &&
       !(navigator.connection && navigator.connection.saveData);
-
-    if (!allowed) {
-      bgVideo.pause();
-      return;
-    }
-
     const isCompact = !!(compactQuery && compactQuery.matches);
-    const wantedSrc = isCompact
-      ? bgVideo.dataset.srcMobile || bgVideo.dataset.src
-      : bgVideo.dataset.src;
 
-    if (!wantedSrc) return;
+    for (const video of bgVideos) {
+      if (!allowed || video.dataset.bgVideo !== theme) {
+        video.pause();
+        continue;
+      }
 
-    if (bgVideo.getAttribute('src') !== wantedSrc) {
-      bgVideo.classList.remove('is-ready');
-      bgVideo.muted = true;
-      bgVideo.addEventListener(
-        'canplay',
-        () => {
-          bgVideo.classList.add('is-ready');
-          startBackgroundVideo();
-        },
-        { once: true },
-      );
-      bgVideo.src = wantedSrc;
-      bgVideo.load();
-      return;
+      const wantedSrc = isCompact
+        ? video.dataset.srcMobile || video.dataset.src
+        : video.dataset.src;
+
+      if (!wantedSrc) continue;
+
+      if (video.getAttribute('src') !== wantedSrc) {
+        video.classList.remove('is-ready');
+        video.muted = true;
+        video.addEventListener(
+          'canplay',
+          () => {
+            if (video.dataset.bgVideo !== root.dataset.theme) return;
+            video.classList.add('is-ready');
+            startBackgroundVideo(video);
+          },
+          { once: true },
+        );
+        video.src = wantedSrc;
+        video.load();
+        continue;
+      }
+
+      startBackgroundVideo(video);
     }
-
-    startBackgroundVideo();
   }
 
-  let resumeOnInteractBound = false;
-  function startBackgroundVideo() {
-    if (!bgVideo) return;
-    const playing = bgVideo.play();
+  const resumeHandlers = new WeakMap();
+  function startBackgroundVideo(video) {
+    if (!video) return;
+    const playing = video.play();
     if (playing && playing.catch) {
       playing.catch(() => {
         // Some mobile browsers block autoplay until the first tap.
-        if (resumeOnInteractBound) return;
-        resumeOnInteractBound = true;
+        if (resumeHandlers.has(video)) return;
         const resume = () => {
-          resumeOnInteractBound = false;
+          resumeHandlers.delete(video);
           document.removeEventListener('pointerdown', resume);
           document.removeEventListener('touchstart', resume);
-          startBackgroundVideo();
+          const backdrop = video.closest('.video-bg');
+          if (backdrop && getComputedStyle(backdrop).display !== 'none') {
+            startBackgroundVideo(video);
+          }
         };
+        resumeHandlers.set(video, resume);
         document.addEventListener('pointerdown', resume, { passive: true });
         document.addEventListener('touchstart', resume, { passive: true });
       });
