@@ -5,11 +5,11 @@
 
 :root {
   color-scheme: light;
-  --bg: #f6f0e6;
-  --bg-glow-a: rgba(213, 137, 86, 0.16);
-  --bg-glow-b: rgba(234, 192, 137, 0.2);
-  --surface: #fffaf2;
-  --surface-muted: #f1e7d8;
+  --bg: #f8eef2;
+  --bg-glow-a: rgba(226, 125, 157, 0.16);
+  --bg-glow-b: rgba(159, 128, 203, 0.16);
+  --surface: rgba(255, 248, 252, 0.82);
+  --surface-muted: rgba(247, 233, 240, 0.78);
   --text: #2d2722;
   --text-soft: #564b41;
   --muted: #887765;
@@ -17,9 +17,9 @@
   --accent-deep: #98411f;
   --accent-soft: #f3ddcb;
   --accent-faint: #fbf0e5;
-  --border: #e8dccd;
-  --border-strong: #dac8b3;
-  --header-bg: rgba(246, 240, 230, 0.84);
+  --border: #eedbe2;
+  --border-strong: #e0c4d0;
+  --header-bg: rgba(252, 243, 248, 0.66);
   --btn-bg: #b95532;
   --btn-bg-hover: #98411f;
   --on-accent: #fffaf2;
@@ -2416,7 +2416,7 @@ html[data-theme="light"] .video-bg--day {
 }
 
 .video-bg--day {
-  background-color: #f1e4d7;
+  background-color: #f6e8ee;
   background-position: 58% 38%;
 }
 
@@ -2449,18 +2449,18 @@ html[data-theme="light"] .video-bg--day .video-bg__shade {
   background:
     linear-gradient(
       90deg,
-      rgba(250, 247, 240, 0.94) 0%,
-      rgba(250, 247, 240, 0.87) 26%,
-      rgba(250, 247, 240, 0.62) 48%,
-      rgba(250, 247, 240, 0.24) 70%,
-      rgba(250, 247, 240, 0.12) 100%
+      rgba(252, 243, 248, 0.86) 0%,
+      rgba(252, 243, 248, 0.78) 26%,
+      rgba(252, 243, 248, 0.5) 48%,
+      rgba(252, 243, 248, 0.16) 70%,
+      rgba(252, 243, 248, 0.06) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(250, 247, 240, 0.58) 0%,
-      rgba(250, 247, 240, 0.06) 24%,
-      rgba(250, 247, 240, 0.1) 58%,
-      rgba(250, 247, 240, 0.66) 100%
+      rgba(252, 243, 248, 0.4) 0%,
+      rgba(252, 243, 248, 0.02) 24%,
+      rgba(252, 243, 248, 0.04) 58%,
+      rgba(252, 243, 248, 0.46) 100%
     );
 }
 
@@ -2723,10 +2723,10 @@ html[data-theme="dark"] .not-found {
   html[data-theme="light"] .video-bg--day .video-bg__shade {
     background: linear-gradient(
       180deg,
-      rgba(250, 247, 240, 0.86) 0%,
-      rgba(250, 247, 240, 0.68) 30%,
-      rgba(250, 247, 240, 0.72) 62%,
-      rgba(250, 247, 240, 0.94) 100%
+      rgba(252, 243, 248, 0.78) 0%,
+      rgba(252, 243, 248, 0.5) 30%,
+      rgba(252, 243, 248, 0.56) 62%,
+      rgba(252, 243, 248, 0.86) 100%
     );
   }
 
@@ -2788,7 +2788,7 @@ html[data-theme="dark"] .not-found {
 }
 
 /* ==========================================================================
-   Day theme · cream frosted paper panels over the Eriri sunset video
+   Day theme · rose-tinted frosted glass over the Eriri sunset video
    ========================================================================== */
 
 html[data-theme="light"] main,
@@ -2800,12 +2800,12 @@ html[data-theme="light"] .site-footer {
 /* Header and brand */
 
 html[data-theme="light"] .site-header {
-  background: rgba(248, 243, 234, 0.74);
+  background: rgba(252, 243, 248, 0.58);
 }
 
 html[data-theme="light"] .site-header.is-scrolled {
-  background: rgba(248, 243, 234, 0.92);
-  box-shadow: 0 14px 40px -34px rgba(70, 42, 20, 0.45);
+  background: rgba(252, 243, 248, 0.86);
+  box-shadow: 0 14px 40px -34px rgba(83, 48, 68, 0.42);
 }
 
 /* Homepage hero */
@@ -2823,7 +2823,7 @@ html[data-theme="light"] .hero-art {
 }
 
 html[data-theme="light"] .btn-ghost {
-  background: rgba(255, 250, 242, 0.55);
+  background: rgba(255, 248, 252, 0.4);
 }
 
 /* Homepage · frosted paper panels */
@@ -2832,10 +2832,10 @@ html[data-theme="light"] .topic-strip {
   padding: 14px 22px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: rgba(255, 250, 242, 0.82);
+  background: rgba(255, 248, 252, 0.66);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
-  box-shadow: 0 18px 38px -32px rgba(107, 73, 48, 0.35);
+  box-shadow: 0 18px 38px -32px rgba(95, 55, 78, 0.3);
 }
 
 html[data-theme="light"] .home-body {
@@ -2843,7 +2843,7 @@ html[data-theme="light"] .home-body {
   padding-left: clamp(22px, 3vw, 40px);
   border: 1px solid var(--border);
   border-radius: 32px;
-  background: rgba(255, 250, 242, 0.82);
+  background: rgba(255, 248, 252, 0.68);
   -webkit-backdrop-filter: blur(24px) saturate(125%);
   backdrop-filter: blur(24px) saturate(125%);
   box-shadow: var(--shadow);
@@ -2868,14 +2868,14 @@ html[data-theme="light"] .home-quote {
   padding: clamp(30px, 4.5vw, 48px) 24px;
   border: 1px solid var(--border);
   border-radius: 28px;
-  background: rgba(255, 250, 242, 0.72);
+  background: rgba(255, 248, 252, 0.52);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
 
 html[data-theme="light"] .site-footer {
   border-top-color: var(--border);
-  background: rgba(250, 245, 236, 0.82);
+  background: rgba(252, 243, 248, 0.7);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
@@ -2897,7 +2897,7 @@ html[data-theme="light"] .article-header {
   padding: clamp(26px, 4vw, 44px);
   border: 1px solid var(--border);
   border-radius: 30px;
-  background: rgba(255, 250, 242, 0.86);
+  background: rgba(255, 248, 252, 0.7);
   -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
   box-shadow: var(--shadow);
@@ -2917,7 +2917,7 @@ html[data-theme="light"] .article-content {
   padding: clamp(26px, 4vw, 48px);
   border: 1px solid var(--border);
   border-radius: 28px;
-  background: rgba(255, 250, 242, 0.88);
+  background: rgba(255, 248, 252, 0.74);
   -webkit-backdrop-filter: blur(22px) saturate(115%);
   backdrop-filter: blur(22px) saturate(115%);
   box-shadow: var(--shadow);
@@ -2928,7 +2928,7 @@ html[data-theme="light"] .article-toc {
   padding-bottom: 18px;
   border-left-color: var(--border);
   border-radius: 0 18px 18px 0;
-  background: rgba(255, 250, 242, 0.72);
+  background: rgba(255, 248, 252, 0.56);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
@@ -2938,7 +2938,7 @@ html[data-theme="light"] .article-footer {
   padding: clamp(24px, 3.5vw, 34px) clamp(22px, 3vw, 36px);
   border: 1px solid var(--border);
   border-radius: 28px;
-  background: rgba(255, 250, 242, 0.82);
+  background: rgba(255, 248, 252, 0.64);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   box-shadow: var(--shadow);
@@ -2950,7 +2950,7 @@ html[data-theme="light"] .about-main {
   padding: clamp(24px, 4vw, 44px);
   border: 1px solid var(--border);
   border-radius: 30px;
-  background: rgba(255, 250, 242, 0.84);
+  background: rgba(255, 248, 252, 0.7);
   -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
   box-shadow: var(--shadow);
@@ -2968,7 +2968,7 @@ html[data-theme="light"] .tag-posts {
   padding: clamp(24px, 4vw, 40px);
   border: 1px solid var(--border);
   border-radius: 30px;
-  background: rgba(255, 250, 242, 0.86);
+  background: rgba(255, 248, 252, 0.7);
   -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
   box-shadow: var(--shadow);
@@ -2980,7 +2980,7 @@ html[data-theme="light"] .not-found {
   padding: clamp(36px, 6vw, 72px) clamp(24px, 5vw, 60px);
   border: 1px solid var(--border);
   border-radius: 32px;
-  background: rgba(255, 250, 242, 0.86);
+  background: rgba(255, 248, 252, 0.7);
   -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
   box-shadow: var(--shadow);
@@ -3044,4 +3044,3 @@ html[data-theme="light"] .not-found {
     border-radius: 24px;
   }
 }
-

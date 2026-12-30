@@ -73,7 +73,7 @@
 
   function applyTheme(theme) {
     root.dataset.theme = theme;
-    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#08060c' : '#f6f0e6');
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#08060c' : '#f8eef2');
     if (themeButton) {
       const next = theme === 'dark' ? '浅色' : '深色';
       themeButton.setAttribute('aria-label', `切换到${next}模式`);
