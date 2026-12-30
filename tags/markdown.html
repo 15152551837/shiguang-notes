@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f0e6">
+  <meta name="theme-color" content="#08060c">
   <meta name="description" content="拾光笔记中带有「Markdown」标签的文章，共 1 篇。">
   <meta name="author" content="Furina">
   <meta name="keywords" content="个人博客,学习笔记,技术记录,生活随记,Furina">
@@ -18,9 +18,8 @@
   <script>
     (() => {
       try {
-        const saved = localStorage.getItem('shiguang-theme');
-        const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (dark ? 'dark' : 'light');
+        const saved = localStorage.getItem('shiguang-theme-v2');
+        document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
       } catch {}
     })();
   </script>
@@ -28,6 +27,10 @@
 </head>
 <body id="top" class="page-tag">
   <a class="skip-link" href="#main">跳到正文</a>
+  <div class="video-bg" aria-hidden="true" style="background-image:url('../background/bg-poster.webp')">
+    <video class="video-bg__media" data-bg-video data-src="../background/bg-loop.mp4" muted loop playsinline preload="none" poster="../background/bg-poster.webp" tabindex="-1"></video>
+    <div class="video-bg__shade"></div>
+  </div>
   
   
   <header class="site-header" data-site-header>
