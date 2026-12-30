@@ -115,15 +115,24 @@ dist/
 ```
 
 整个站点使用相对路径，`dist/` 里的文件可以直接部署到任何静态主机的子目录。
-发布前记得把 `src/site.mjs` 里的 `url` 改成正式网址，然后重新 `npm run build`。
 
-### 部署建议
+### 已上线：GitHub Pages
 
-- **GitHub Pages**：把项目推到 GitHub，在仓库的 Pages 设置里用 GitHub Actions 构建并发布 `dist/`。
-- **Cloudflare Pages**：连接仓库，构建命令填 `npm run build`，输出目录填 `dist`。
+- **线上地址**：<https://15152551837.github.io/shiguang-notes/>
+- **仓库地址**：<https://github.com/15152551837/shiguang-notes>
+- **源码分支**：`main`
+- **网站分支**：`gh-pages`（由 `npm run deploy` 自动生成并推送）
 
-`.gitignore` 默认忽略了 `dist/` 和 `node_modules/`；用 GitHub Pages 时可以让 Actions 每次构建，
-或者在提交前删掉 `.gitignore` 里的 `dist/` 一行直接发布构建结果。
+发布或更新线上内容只需要在项目目录运行：
+
+```powershell
+npm run deploy
+```
+
+它会重新构建博客，把 `dist/` 的内容提交到 `gh-pages` 分支并推送，GitHub Pages 会自动更新。
+主分支的源码可以另外用 `git add .`、`git commit -m "更新博客"`、`git push` 保存。
+
+`src/site.mjs` 里的 `url` 已经改成正式网址。若以后绑定自定义域名，记得同时更新它。
 
 ## 项目结构
 
@@ -135,7 +144,8 @@ dist/
 │  ├─ build.mjs          把 Markdown 生成为 HTML / RSS
 │  ├─ dev.mjs            构建 + 本地预览 + 保存自动重建
 │  ├─ serve.mjs          零依赖静态文件服务器
-│  └─ new-post.mjs       新建文章模板
+│  ├─ new-post.mjs       新建文章模板
+│  └─ deploy-pages.mjs   构建并发布到 GitHub Pages 的 gh-pages 分支
 ├─ src/
 │  ├─ site.mjs           站点配置与关于页文案
 │  ├─ styles.css         全套样式（浅色/暗色 + 响应式）
@@ -152,6 +162,7 @@ dist/
 | `npm run build` | 只生成一次静态站点到 `dist/` |
 | `npm run preview` | 仅启动静态服务器（需要先 build） |
 | `npm run new -- "标题"` | 新建一篇 Markdown 文章 |
+| `npm run deploy` | 重新构建并发布到 GitHub Pages |
 
 换端口启动：
 

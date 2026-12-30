@@ -731,20 +731,21 @@ ${post.html}
 }
 
 function build404() {
+  const base = site.url.replace(/\/+$/, '');
   const body = `
     <section class="not-found container">
       <p class="not-found-code" aria-hidden="true">404</p>
       <p class="eyebrow">LOST IN NOTES</p>
       <h1>这一页，好像走丢了。</h1>
       <p class="not-found-text">它可能被移走了，或者地址写错了一点点。不如回到首页，重新挑一篇读读。</p>
-      <a class="btn btn-primary" href="/index.html">回到首页 ${icons.arrow}</a>
+      <a class="btn btn-primary" href="${base}/index.html">回到首页 ${icons.arrow}</a>
     </section>
   `;
 
   return layout({
     title: `页面未找到 · ${site.title}`,
     description: '页面未找到',
-    root: '/',
+    root: `${base}/`,
     active: '',
     bodyClass: 'page-404',
     body,

@@ -5,8 +5,8 @@ export const site = {
   title: '拾光笔记',
   author: 'Furina',
   authorInitial: 'F',
-  // 部署到线上后，把这里换成你的正式网址（不要带结尾的斜杠）。
-  url: 'http://localhost:4321',
+  // 正式线上网址（不要带结尾的斜杠）。RSS 与 404 页会使用它。
+  url: 'https://15152551837.github.io/shiguang-notes',
   since: 2026,
   description: 'Furina 的个人博客，记录学习笔记、技术实践与生活随想。',
   keywords: ['个人博客', '学习笔记', '技术记录', '生活随记', 'Furina'],
