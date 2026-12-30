@@ -2770,7 +2770,7 @@ html[data-theme="light"] .day-bg {
   background-size: cover;
   filter: saturate(0.94) brightness(1.03);
   transform-origin: 62% 42%;
-  animation: day-breathe 38s ease-in-out infinite alternate;
+  animation: day-breathe 24s ease-in-out infinite alternate;
 }
 
 .day-bg::after {
@@ -2797,12 +2797,225 @@ html[data-theme="light"] .day-bg {
 
 @keyframes day-breathe {
   from {
-    transform: scale(1.01);
+    transform: translate3d(-1.2%, 0.4%, 0) scale(1.035);
   }
 
   to {
-    transform: scale(1.055);
+    transform: translate3d(1%, -0.6%, 0) scale(1.1);
   }
+}
+
+/* Floating petals · sprites extracted from the original Wallpaper Engine scene */
+
+.day-bg__petal {
+  --scale: 1;
+  position: absolute;
+  top: var(--y, 80%);
+  left: var(--x, 20%);
+  z-index: 1;
+  width: calc(var(--s, 42px) * var(--scale));
+  height: calc(var(--s, 42px) * var(--scale));
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(92, 74, 104, 0.22));
+  will-change: transform, opacity;
+  animation-name: day-petal-drift;
+  animation-duration: var(--dur, 26s);
+  animation-timing-function: linear;
+  animation-delay: var(--delay, 0s);
+  animation-iteration-count: infinite;
+}
+
+@keyframes day-petal-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--r0, 0deg));
+    opacity: 0;
+  }
+
+  8% {
+    opacity: var(--peak, 0.65);
+  }
+
+  86% {
+    opacity: var(--peak, 0.65);
+  }
+
+  100% {
+    transform: translate3d(var(--dx, 24vw), var(--dy, -128vh), 0)
+      rotate(var(--r1, 200deg));
+    opacity: 0;
+  }
+}
+
+.day-bg__petal:nth-child(1) {
+  background-image: url("../background/petals/petal-1.webp");
+  --s: 44px;
+  --x: 3%;
+  --y: 80%;
+  --dx: 26vw;
+  --dy: -124vh;
+  --r0: -18deg;
+  --r1: 150deg;
+  --dur: 27s;
+  --delay: -5s;
+  --peak: 0.72;
+}
+
+.day-bg__petal:nth-child(2) {
+  background-image: url("../background/petals/petal-3.webp");
+  --s: 30px;
+  --x: 17%;
+  --y: 94%;
+  --dx: 34vw;
+  --dy: -132vh;
+  --r0: 24deg;
+  --r1: -140deg;
+  --dur: 22s;
+  --delay: -14s;
+  --peak: 0.62;
+}
+
+.day-bg__petal:nth-child(3) {
+  background-image: url("../background/petals/petal-2.webp");
+  --s: 22px;
+  --x: 30%;
+  --y: 86%;
+  --dx: 24vw;
+  --dy: -118vh;
+  --r0: 0deg;
+  --r1: 200deg;
+  --dur: 31s;
+  --delay: -21s;
+  --peak: 0.58;
+}
+
+.day-bg__petal:nth-child(4) {
+  background-image: url("../background/petals/petal-4.webp");
+  --s: 38px;
+  --x: 43%;
+  --y: 96%;
+  --dx: 28vw;
+  --dy: -136vh;
+  --r0: 12deg;
+  --r1: 230deg;
+  --dur: 25s;
+  --delay: -9s;
+  --peak: 0.66;
+}
+
+.day-bg__petal:nth-child(5) {
+  background-image: url("../background/petals/petal-5.webp");
+  --s: 48px;
+  --x: 56%;
+  --y: 90%;
+  --dx: 23vw;
+  --dy: -126vh;
+  --r0: -22deg;
+  --r1: 170deg;
+  --dur: 28s;
+  --delay: -17s;
+  --peak: 0.7;
+}
+
+.day-bg__petal:nth-child(6) {
+  background-image: url("../background/petals/petal-6.webp");
+  --s: 34px;
+  --x: 69%;
+  --y: 95%;
+  --dx: 25vw;
+  --dy: -132vh;
+  --r0: 26deg;
+  --r1: -190deg;
+  --dur: 24s;
+  --delay: -3s;
+  --peak: 0.64;
+}
+
+.day-bg__petal:nth-child(7) {
+  background-image: url("../background/petals/petal-8.webp");
+  --s: 40px;
+  --x: 81%;
+  --y: 88%;
+  --dx: 19vw;
+  --dy: -124vh;
+  --r0: 8deg;
+  --r1: 180deg;
+  --dur: 27s;
+  --delay: -12s;
+  --peak: 0.68;
+}
+
+.day-bg__petal:nth-child(8) {
+  background-image: url("../background/petals/petal-7.webp");
+  --s: 27px;
+  --x: 88%;
+  --y: 96%;
+  --dx: 14vw;
+  --dy: -134vh;
+  --r0: -12deg;
+  --r1: 250deg;
+  --dur: 23s;
+  --delay: -8s;
+  --peak: 0.54;
+}
+
+.day-bg__petal:nth-child(9) {
+  background-image: url("../background/petals/petal-1.webp");
+  --s: 26px;
+  --x: 9%;
+  --y: 58%;
+  --dx: 38vw;
+  --dy: -104vh;
+  --r0: 30deg;
+  --r1: 320deg;
+  --dur: 20s;
+  --delay: -2s;
+  --peak: 0.5;
+}
+
+.day-bg__petal:nth-child(10) {
+  background-image: url("../background/petals/petal-4.webp");
+  --s: 20px;
+  --x: 52%;
+  --y: 74%;
+  --dx: 30vw;
+  --dy: -112vh;
+  --r0: -34deg;
+  --r1: 270deg;
+  --dur: 19s;
+  --delay: -11s;
+  --peak: 0.46;
+}
+
+.day-bg__petal:nth-child(11) {
+  background-image: url("../background/petals/petal-3.webp");
+  --s: 62px;
+  --x: 64%;
+  --y: 100%;
+  --dx: -16vw;
+  --dy: -118vh;
+  --r0: 38deg;
+  --r1: -130deg;
+  --dur: 33s;
+  --delay: -23s;
+  --peak: 0.36;
+}
+
+.day-bg__petal:nth-child(12) {
+  background-image: url("../background/petals/petal-5.webp");
+  --s: 50px;
+  --x: 1%;
+  --y: 102%;
+  --dx: 32vw;
+  --dy: -132vh;
+  --r0: -26deg;
+  --r1: 140deg;
+  --dur: 35s;
+  --delay: -16s;
+  --peak: 0.32;
 }
 
 html[data-theme="light"] main,
@@ -3012,6 +3225,14 @@ html[data-theme="light"] .not-found {
     background-position: 60% 38%;
   }
 
+  .day-bg__petal {
+    --scale: 0.72;
+  }
+
+  .day-bg__petal:nth-child(n + 8) {
+    display: none;
+  }
+
   .day-bg::after {
     background: linear-gradient(
       180deg,
@@ -3076,5 +3297,11 @@ html[data-theme="light"] .not-found {
 @media print {
   .day-bg {
     display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-bg__petal {
+    display: none;
   }
 }

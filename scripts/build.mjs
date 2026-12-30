@@ -306,6 +306,7 @@ function layout({
   const progress = readingBar
     ? '<div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>'
     : '';
+  const dayPetals = '<span class="day-bg__petal"></span>'.repeat(12);
 
   return `<!doctype html>
 <html lang="zh-CN" data-theme="dark">
@@ -340,7 +341,7 @@ function layout({
     <video class="video-bg__media" data-bg-video data-src="${root}background/bg-loop.mp4" data-src-mobile="${root}background/bg-loop-mobile.mp4" muted loop playsinline preload="none" poster="${root}background/bg-poster.webp" tabindex="-1"></video>
     <div class="video-bg__shade"></div>
   </div>
-  <div class="day-bg" aria-hidden="true"></div>
+  <div class="day-bg" aria-hidden="true">${dayPetals}</div>
   ${progress}
   ${renderHeader(root, active)}
   <main id="main">
