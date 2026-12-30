@@ -337,7 +337,7 @@ function layout({
 <body id="top" class="${bodyClass}">
   <a class="skip-link" href="#main">跳到正文</a>
   <div class="video-bg" aria-hidden="true" style="background-image:url('${root}background/bg-poster.webp')">
-    <video class="video-bg__media" data-bg-video data-src="${root}background/bg-loop.mp4" muted loop playsinline preload="none" poster="${root}background/bg-poster.webp" tabindex="-1"></video>
+    <video class="video-bg__media" data-bg-video data-src="${root}background/bg-loop.mp4" data-src-mobile="${root}background/bg-loop-mobile.mp4" muted loop playsinline preload="none" poster="${root}background/bg-poster.webp" tabindex="-1"></video>
     <div class="video-bg__shade"></div>
   </div>
   ${progress}

@@ -12,7 +12,6 @@
     const allowed =
       theme === 'dark' &&
       !(motionQuery && motionQuery.matches) &&
-      !(compactQuery && compactQuery.matches) &&
       !(navigator.connection && navigator.connection.saveData);
 
     if (!allowed) {
@@ -20,23 +19,51 @@
       return;
     }
 
-    if (!bgVideo.getAttribute('src') && bgVideo.dataset.src) {
+    const isCompact = !!(compactQuery && compactQuery.matches);
+    const wantedSrc = isCompact
+      ? bgVideo.dataset.srcMobile || bgVideo.dataset.src
+      : bgVideo.dataset.src;
+
+    if (!wantedSrc) return;
+
+    if (bgVideo.getAttribute('src') !== wantedSrc) {
+      bgVideo.classList.remove('is-ready');
+      bgVideo.muted = true;
       bgVideo.addEventListener(
         'canplay',
         () => {
           bgVideo.classList.add('is-ready');
-          const playing = bgVideo.play();
-          if (playing && playing.catch) playing.catch(() => {});
+          startBackgroundVideo();
         },
         { once: true },
       );
-      bgVideo.src = bgVideo.dataset.src;
+      bgVideo.src = wantedSrc;
       bgVideo.load();
       return;
     }
 
+    startBackgroundVideo();
+  }
+
+  let resumeOnInteractBound = false;
+  function startBackgroundVideo() {
+    if (!bgVideo) return;
     const playing = bgVideo.play();
-    if (playing && playing.catch) playing.catch(() => {});
+    if (playing && playing.catch) {
+      playing.catch(() => {
+        // Some mobile browsers block autoplay until the first tap.
+        if (resumeOnInteractBound) return;
+        resumeOnInteractBound = true;
+        const resume = () => {
+          resumeOnInteractBound = false;
+          document.removeEventListener('pointerdown', resume);
+          document.removeEventListener('touchstart', resume);
+          startBackgroundVideo();
+        };
+        document.addEventListener('pointerdown', resume, { passive: true });
+        document.addEventListener('touchstart', resume, { passive: true });
+      });
+    }
   }
 
   function applyTheme(theme) {

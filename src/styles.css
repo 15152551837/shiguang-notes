@@ -2674,10 +2674,6 @@ html[data-theme="dark"] .not-found {
 }
 
 @media (max-width: 860px) {
-  .video-bg__media {
-    display: none;
-  }
-
   .video-bg__shade {
     background: linear-gradient(
       180deg,
