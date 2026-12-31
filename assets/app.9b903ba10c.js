@@ -7,12 +7,47 @@
   const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   const compactQuery = window.matchMedia ? window.matchMedia('(max-width: 860px)') : null;
 
+  // Let the page paint and finish its entrance animations before a large
+  // background video starts decoding and scrolling underneath the panels.
+  let pageSettled = document.readyState === 'complete';
+  const settleQueue = [];
+
+  function runAfterPageSettles(task) {
+    if (pageSettled) {
+      task();
+      return;
+    }
+    settleQueue.push(task);
+  }
+
+  if (!pageSettled) {
+    window.addEventListener(
+      'load',
+      () => {
+        const run = () => {
+          pageSettled = true;
+          for (const task of settleQueue.splice(0)) task();
+        };
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(run, { timeout: 500 });
+        } else {
+          window.setTimeout(run, 80);
+        }
+      },
+      { once: true },
+    );
+  }
+
+  function backgroundVideoAllowed() {
+    return (
+      !(motionQuery && motionQuery.matches) &&
+      !(navigator.connection && navigator.connection.saveData)
+    );
+  }
+
   function syncBackgroundVideo(theme) {
     if (!bgVideos.length) return;
-    const allowed =
-      !(motionQuery && motionQuery.matches) &&
-      !(navigator.connection && navigator.connection.saveData);
-    const isCompact = !!(compactQuery && compactQuery.matches);
+    const allowed = backgroundVideoAllowed();
 
     for (const video of bgVideos) {
       if (!allowed || video.dataset.bgVideo !== theme) {
@@ -20,31 +55,42 @@
         continue;
       }
 
-      const wantedSrc = isCompact
-        ? video.dataset.srcMobile || video.dataset.src
-        : video.dataset.src;
-
-      if (!wantedSrc) continue;
-
-      if (video.getAttribute('src') !== wantedSrc) {
-        video.classList.remove('is-ready');
-        video.muted = true;
-        video.addEventListener(
-          'canplay',
-          () => {
-            if (video.dataset.bgVideo !== root.dataset.theme) return;
-            video.classList.add('is-ready');
-            startBackgroundVideo(video);
-          },
-          { once: true },
-        );
-        video.src = wantedSrc;
-        video.load();
-        continue;
-      }
-
-      startBackgroundVideo(video);
+      runAfterPageSettles(() => prepareBackgroundVideo(video));
     }
+  }
+
+  function prepareBackgroundVideo(video) {
+    if (!backgroundVideoAllowed()) return;
+    if (video.dataset.bgVideo !== root.dataset.theme) return;
+
+    const isCompact = !!(compactQuery && compactQuery.matches);
+    const wantedSrc = isCompact
+      ? video.dataset.srcMobile || video.dataset.src
+      : video.dataset.src;
+
+    if (!wantedSrc) return;
+
+    if (video.getAttribute('src') !== wantedSrc) {
+      video.classList.remove('is-ready');
+      video.muted = true;
+      video.addEventListener(
+        'canplay',
+        () => {
+          if (!backgroundVideoAllowed()) return;
+          video.classList.add('is-ready');
+          if (video.dataset.bgVideo === root.dataset.theme) {
+            startBackgroundVideo(video);
+          }
+        },
+        { once: true },
+      );
+      video.src = wantedSrc;
+      video.load();
+      return;
+    }
+
+    if (video.readyState >= 2) video.classList.add('is-ready');
+    startBackgroundVideo(video);
   }
 
   const resumeHandlers = new WeakMap();
