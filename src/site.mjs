@@ -5,7 +5,7 @@ export const site = {
   title: '拾光笔记',
   author: 'Furina',
   authorInitial: 'F',
-  // 正式线上网址（不要带结尾的斜杠）。RSS 与 404 页会使用它。
+  // 正式线上网址（不要带结尾的斜杠）。sitemap、分享信息与 404 页会使用它。
   url: 'https://15152551837.github.io/shiguang-notes',
   since: 2026,
   description: 'Furina 的个人博客，记录学习笔记、技术实践与生活随想。',
@@ -15,13 +15,6 @@ export const site = {
     eyebrow: "Furina's Notebook",
     titleHtml: '把平凡的日子，<br>写成<span class="marker">有光</span>的笔记。',
     lead: '你好，我是 Furina。这里收藏学习中的顿悟、技术里的脚印，还有生活里那些值得停一停的小瞬间。',
-  },
-
-  noteCard: {
-    label: '今日拾光',
-    number: 'No. 001',
-    quoteHtml: '“慢一点，<br>也没关系。”',
-    textHtml: '把每一个普通的日子，<br>过成有迹可循的光。',
   },
 
   directions: ['学习笔记', '技术记录', '生活随记'],

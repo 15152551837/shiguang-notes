@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://15152551837.github.io/shiguang-notes/sitemap.xml

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -13,6 +14,8 @@ const postsDir = path.join(projectRoot, 'content', 'posts');
 const distDir = path.join(projectRoot, 'dist');
 const srcDir = path.join(projectRoot, 'src');
 const publicDir = path.join(projectRoot, 'public');
+let cssAssetFile = 'styles.css';
+let jsAssetFile = 'app.js';
 
 /* ------------------------------------------------------------------ */
 /*  Small helpers                                                      */
@@ -29,6 +32,11 @@ const escapeHtml = (value = '') =>
       default: return char;
     }
   });
+
+function absoluteUrl(pathname = '') {
+  const base = `${String(site.url).replace(/\/+$/, '')}/`;
+  return new URL(String(pathname).replace(/^\/+/, ''), base).href;
+}
 
 function decodeEntities(value = '') {
   return value
@@ -298,6 +306,10 @@ function layout({
   active = '',
   bodyClass = '',
   readingBar = false,
+  pagePath,
+  ogType = 'website',
+  ogImage = 'og-cover.jpg',
+  noindex = false,
   body,
 }) {
   const pageTitle = title || `${site.title} · ${site.description}`;
@@ -305,6 +317,14 @@ function layout({
   const progress = readingBar
     ? '<div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>'
     : '';
+  const canonical = pagePath !== undefined ? absoluteUrl(pagePath) : '';
+  const canonicalLinks = canonical
+    ? `  <link rel="canonical" href="${escapeHtml(canonical)}">
+  <meta property="og:url" content="${escapeHtml(canonical)}">
+`
+    : '';
+  const robotsMeta = noindex ? '  <meta name="robots" content="noindex">\n' : '';
+  const ogImageUrl = absoluteUrl(ogImage);
 
   return `<!doctype html>
 <html lang="zh-CN" data-theme="dark">
@@ -316,13 +336,22 @@ function layout({
   <meta name="description" content="${escapeHtml(desc)}">
   <meta name="author" content="${escapeHtml(site.author)}">
   <meta name="keywords" content="${escapeHtml(site.keywords.join(','))}">
-  <meta property="og:site_name" content="${escapeHtml(site.title)}">
+${canonicalLinks}  <meta property="og:site_name" content="${escapeHtml(site.title)}">
   <meta property="og:title" content="${escapeHtml(pageTitle)}">
   <meta property="og:description" content="${escapeHtml(desc)}">
-  <meta property="og:type" content="website">
-  <title>${escapeHtml(pageTitle)}</title>
+  <meta property="og:type" content="${ogType}">
+  <meta property="og:image" content="${escapeHtml(ogImageUrl)}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escapeHtml(`${site.title} · ${site.description}`)}">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(pageTitle)}">
+  <meta name="twitter:description" content="${escapeHtml(desc)}">
+  <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
+${robotsMeta}  <title>${escapeHtml(pageTitle)}</title>
   <link rel="icon" type="image/svg+xml" href="${root}favicon.svg">
-  <link rel="alternate" type="application/rss+xml" title="${escapeHtml(site.title)} RSS" href="${root}feed.xml">
   <script>
     (() => {
       try {
@@ -331,7 +360,7 @@ function layout({
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="${root}assets/styles.css">
+  <link rel="stylesheet" href="${root}assets/${cssAssetFile}">
 </head>
 <body id="top" class="${bodyClass}">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -349,7 +378,7 @@ function layout({
 ${body}
   </main>
   ${renderFooter(root)}
-  <script src="${root}assets/app.js" defer></script>
+  <script src="${root}assets/${jsAssetFile}" defer></script>
 </body>
 </html>
 `;
@@ -423,19 +452,6 @@ function buildHome(posts, tags) {
           <li><strong>${latest ? formatDate(latest.date) : '—'}</strong><span>最近更新</span></li>
         </ul>
       </div>
-      <div class="hero-art fade-up" style="--i:1" aria-hidden="true">
-        <span class="hero-orbit"></span>
-        <div class="note-card">
-          <span class="note-tape"></span>
-          <div class="note-card-head"><span>${escapeHtml(site.noteCard.label)}</span><span>${escapeHtml(site.noteCard.number)}</span></div>
-          <p class="note-quote">${site.noteCard.quoteHtml}</p>
-          <span class="note-rule"></span>
-          <p class="note-text">${site.noteCard.textHtml}</p>
-          <p class="note-sign">— ${escapeHtml(site.author)}</p>
-        </div>
-        ${icons.spark.replace('class="spark"', 'class="spark spark-a"')}
-        ${icons.spark.replace('class="spark"', 'class="spark spark-b"')}
-      </div>
     </section>
 
     <div class="container">
@@ -493,6 +509,8 @@ function buildHome(posts, tags) {
     title: `${site.title} · ${site.author} 的个人博客`,
     description: site.description,
     root: './',
+    pagePath: '',
+    ogType: 'website',
     active: 'home',
     bodyClass: 'page-home',
     body,
@@ -540,6 +558,7 @@ function buildTagsIndex(posts, tags) {
     title: `标签 · ${site.title}`,
     description: `拾光笔记的全部话题标签：${[...tags.keys()].join('、')}`,
     root: '../',
+    pagePath: 'tags/',
     active: 'tags',
     bodyClass: 'page-tags',
     body,
@@ -571,6 +590,7 @@ function buildTagPage(tag, list) {
     title: `#${tag} · ${site.title}`,
     description: `拾光笔记中带有「${tag}」标签的文章，共 ${list.length} 篇。`,
     root: '../',
+    pagePath: `tags/${encodeURIComponent(tagSlug(tag))}.html`,
     active: 'tags',
     bodyClass: 'page-tag',
     body,
@@ -652,6 +672,7 @@ function buildAbout(posts, tags) {
     title: `关于 · ${site.title}`,
     description: `关于 ${site.title} 和它的作者 ${site.author}。`,
     root: './',
+    pagePath: 'about.html',
     active: 'about',
     bodyClass: 'page-about',
     body,
@@ -729,6 +750,8 @@ ${post.html}
     title: `${post.title} · ${site.title}`,
     description: post.description,
     root: '../',
+    pagePath: `posts/${post.slug}.html`,
+    ogType: 'article',
     active: '',
     bodyClass: 'page-article',
     readingBar: true,
@@ -752,36 +775,45 @@ function build404() {
     title: `页面未找到 · ${site.title}`,
     description: '页面未找到',
     root: `${base}/`,
+    noindex: true,
     active: '',
     bodyClass: 'page-404',
     body,
   });
 }
 
-function buildFeed(posts) {
-  const base = site.url.replace(/\/+$/, '');
-  const items = posts.map((post) => `    <item>
-      <title>${escapeHtml(post.title)}</title>
-      <link>${base}/posts/${post.slug}.html</link>
-      <guid isPermaLink="true">${base}/posts/${post.slug}.html</guid>
-      <pubDate>${new Date(`${post.date}T00:00:00+08:00`).toUTCString()}</pubDate>
-      <description>${escapeHtml(post.description)}</description>
-${post.tags.map((tag) => `      <category>${escapeHtml(tag)}</category>`).join('\n')}
-    </item>`).join('\n');
+function buildSitemap(posts, tags) {
+  const entries = [
+    { loc: absoluteUrl(''), lastmod: posts[0]?.date },
+    { loc: absoluteUrl('about.html') },
+    { loc: absoluteUrl('tags/') },
+  ];
+
+  for (const [tag, list] of tags.entries()) {
+    entries.push({
+      loc: absoluteUrl(`tags/${encodeURIComponent(tagSlug(tag))}.html`),
+      lastmod: list[0]?.date,
+    });
+  }
+
+  for (const post of posts) {
+    entries.push({
+      loc: absoluteUrl(`posts/${post.slug}.html`),
+      lastmod: post.date,
+    });
+  }
+
+  const urls = entries
+    .map(({ loc, lastmod }) => {
+      const modified = lastmod ? `\n    <lastmod>${escapeHtml(lastmod)}</lastmod>` : '';
+      return `  <url>\n    <loc>${escapeHtml(loc)}</loc>${modified}\n  </url>`;
+    })
+    .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>${escapeHtml(site.title)}</title>
-    <link>${base}/index.html</link>
-    <atom:link href="${base}/feed.xml" rel="self" type="application/rss+xml" />
-    <description>${escapeHtml(site.description)}</description>
-    <language>zh-CN</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <generator>拾光笔记 · Node.js</generator>
-${items}
-  </channel>
-</rss>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
 `;
 }
 
@@ -818,21 +850,28 @@ export async function build() {
   await refreshSite();
   const posts = await loadPosts();
   const tags = collectTags(posts);
+  const [cssContent, jsContent] = await Promise.all([
+    fs.readFile(path.join(srcDir, 'styles.css')),
+    fs.readFile(path.join(srcDir, 'app.js')),
+  ]);
+  const shortHash = (value) => createHash('sha256').update(value).digest('hex').slice(0, 10);
+  cssAssetFile = `styles.${shortHash(cssContent)}.css`;
+  jsAssetFile = `app.${shortHash(jsContent)}.js`;
 
   await fs.rm(distDir, { recursive: true, force: true });
   await fs.mkdir(path.join(distDir, 'assets'), { recursive: true });
   await fs.mkdir(path.join(distDir, 'posts'), { recursive: true });
   await fs.mkdir(path.join(distDir, 'tags'), { recursive: true });
 
-  await fs.copyFile(path.join(srcDir, 'styles.css'), path.join(distDir, 'assets', 'styles.css'));
-  await fs.copyFile(path.join(srcDir, 'app.js'), path.join(distDir, 'assets', 'app.js'));
+  await fs.writeFile(path.join(distDir, 'assets', cssAssetFile), cssContent);
+  await fs.writeFile(path.join(distDir, 'assets', jsAssetFile), jsContent);
   await copyDirectory(publicDir, distDir);
 
   await fs.writeFile(path.join(distDir, 'index.html'), buildHome(posts, tags), 'utf8');
   await fs.writeFile(path.join(distDir, 'about.html'), buildAbout(posts, tags), 'utf8');
   await fs.writeFile(path.join(distDir, 'tags', 'index.html'), buildTagsIndex(posts, tags), 'utf8');
   await fs.writeFile(path.join(distDir, '404.html'), build404(), 'utf8');
-  await fs.writeFile(path.join(distDir, 'feed.xml'), buildFeed(posts), 'utf8');
+  await fs.writeFile(path.join(distDir, 'sitemap.xml'), buildSitemap(posts, tags), 'utf8');
 
   for (const [tag, list] of tags.entries()) {
     const file = path.join(distDir, 'tags', `${tagSlug(tag)}.html`);
