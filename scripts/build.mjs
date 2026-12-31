@@ -285,7 +285,6 @@ function renderFooter(root) {
         <span>© ${years} ${escapeHtml(site.title)} · 把日子写成有迹可循的光。</span>
       </div>
       <div class="footer-links">
-        <a href="${root}feed.xml">RSS 订阅</a>
         <a href="#top">回到顶部 ↑</a>
       </div>
     </div>
